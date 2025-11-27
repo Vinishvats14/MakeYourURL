@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro-Bitly</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h1 class="text-3xl font-bold mb-4 text-gray-800">Micro-Bitly</h1>
+            
+            {% if user.is_authenticated %}
+                <p class="mb-4 text-gray-600">Welcome, {{ user.username }}!</p>
+            {% else %}
+                <p class="mb-4 text-gray-600">You are browsing as a guest. <a href="/admin/" class="text-blue-500 hover:underline">Log in</a> to save your links.</p>
+            {% endif %}
+
+            <form hx-post="{% url 'create_link' %}" hx-target="#link-list" hx-swap="afterbegin" class="flex gap-4">
+                {% csrf_token %}
+                <input type="url" name="original_url" placeholder="Paste a long URL here..." required
+                    class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button type="submit" 
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Shorten
+                </button>
+            </form>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="p-4 font-semibold text-gray-600">Original URL</th>
+                        <th class="p-4 font-semibold text-gray-600">Short Link</th>
+                        <th class="p-4 font-semibold text-gray-600">Clicks</th>
+                        <th class="p-4 font-semibold text-gray-600">Created</th>
+                    </tr>
+                </thead>
+                <tbody id="link-list" class="divide-y divide-gray-200">
+                    {% for link in links %}
+                        {% include "shortener/partials/link_row.html" %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

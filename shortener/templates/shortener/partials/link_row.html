@@ -1,0 +1,16 @@
+<tr class="hover:bg-gray-50 transition">
+    <td class="p-4 truncate max-w-xs text-gray-600" title="{{ link.original_url }}">
+        {{ link.original_url }}
+    </td>
+    <td class="p-4">
+        <a href="/{{ link.short_code }}" target="_blank" class="text-blue-600 hover:underline font-medium">
+            {{ request.get_host }}/{{ link.short_code }}
+        </a>
+    </td>
+    <td class="p-4 font-semibold text-gray-800">
+        {{ link.click_count }}
+    </td>
+    <td class="p-4 text-sm text-gray-500">
+        {{ link.created_at|date:"M d, Y" }}
+    </td>
+</tr>
